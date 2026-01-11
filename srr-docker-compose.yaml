@@ -1,0 +1,40 @@
+services:
+  starrupture:
+    image: localhost/starrupture:latest
+    container_name: starrupture
+    ports:
+      - "7777:7777/udp"
+      - "27015:27015/udp"
+    environment:
+      PORT: "7777"
+      QUERY_PORT: "27015"
+      SERVER_NAME: "gameserver-express StarRupture Docker"
+
+      # you need to accept and set this to "TRUE"
+      # https://store.steampowered.com/subscriber_agreement/
+      # USER_ACCEPTS_STEAM_LICENSE: "TRUE"
+
+      # disable steam server verify on every start (faster but not recommended)
+      # DISABLE_STEAM_APP_VERIFY: "TRUE"
+
+      # container expects id 1000 gid 1000 on HOST folders
+      # override UID/GID if needed
+      # USER_UID: 1000
+      # GROUP_UID: 1000
+
+      # This is NOT your hosts public ip and usually does not need changes!
+      # BIND_IP: "0.0.0.0"
+    volumes:
+      # change this to your liking (e.g. use bind mount folders)
+      - ./home-cache:/home/ubuntu/.cache
+      - ./game:/home/ubuntu/serverfiles
+
+      # change this only if you absolutely know what you are doing
+      - apt-folder:/var/cache/apt
+
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  apt-folder:
+  game:
+  home-cache:
